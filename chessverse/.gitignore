@@ -1,0 +1,8 @@
+node_modules/
+client/dist/
+client/public/engine/
+.env
+server/data/
+playwright-report/
+test-results/
+*.log

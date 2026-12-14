@@ -1,0 +1,55 @@
+{
+  "name": "chessverse-3d",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "engine": "node client/src/chess/provision.mjs",
+    "predev": "npm run engine",
+    "dev": "concurrently -k -n web,rooms \"vite client\" \"node --watch server/src/index.mjs\"",
+    "prebuild": "npm run engine",
+    "build": "tsc -p client --noEmit && vite build client",
+    "start": "node server/src/index.mjs",
+    "test": "node --experimental-strip-types --test client/test/*.test.ts server/test/*.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "three": "~0.180.0",
+    "@react-three/fiber": "^9.3.0",
+    "@react-three/drei": "^10.7.4",
+    "chess.js": "^1.4.0",
+    "stockfish": "17.1.0",
+    "framer-motion": "^12.23.12",
+    "lucide-react": "^0.546.0",
+    "howler": "^2.2.4",
+    "zustand": "^5.0.8",
+    "react-router-dom": "^7.9.4",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "express": "^5.1.0",
+    "mongoose": "^8.19.1",
+    "dotenv": "^17.2.3",
+    "@fontsource-variable/manrope": "^5.2.6",
+    "@fontsource/cormorant-garamond": "^5.2.6",
+    "@fontsource/cinzel": "^5.2.6"
+  },
+  "devDependencies": {
+    "@types/three": "~0.180.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/howler": "^2.2.12",
+    "@types/node": "^24",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "tailwindcss": "^4.1.15",
+    "@tailwindcss/vite": "^4.1.15",
+    "concurrently": "^9.2.1",
+    "@playwright/test": "^1.56.0"
+  }
+}
